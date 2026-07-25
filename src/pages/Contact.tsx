@@ -4,7 +4,7 @@
 // 本人のメールへ転送する。自前サーバーは不要・サイトは Pages のまま。
 import { useState, type FormEvent } from 'react';
 import { PageShell } from '../components/PageShell';
-import { HudCard, IconGitHub, IconX, NeonButton } from '../components/HudKit';
+import { HudCard, IconX, NeonButton } from '../components/HudKit';
 import { PROFILE } from '../data/profile';
 
 // ページアクセント(panels.ts の contact と同色)。
@@ -38,11 +38,12 @@ export default function Contact() {
     // email は Web3Forms が返信先(reply-to)に使う。
     const formData = new FormData(form);
     formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+    // 受信箱で埋もれないよう、件名・送信元名を目立たせる(絵文字 + 【】)。
     formData.append(
       'subject',
-      `ポートフォリオのお問い合わせ(${formData.get('name') || '名称未設定'} 様)`,
+      `🌸【ポートフォリオお問い合わせ】${formData.get('name') || '名称未設定'} 様より`,
     );
-    formData.append('from_name', 'ポートフォリオ お問い合わせ');
+    formData.append('from_name', '🌸 ポートフォリオ お問い合わせ');
     setStatus('sending');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -86,7 +87,7 @@ export default function Contact() {
                 className="w-full"
                 onClick={() => setStatus('idle')}
               >
-                続けて送信する
+                閉じる
               </NeonButton>
             </div>
           ) : (
@@ -178,26 +179,24 @@ export default function Contact() {
             <div className="p-6">
               <h2 className="mb-3 text-sm font-bold">その他の連絡先</h2>
               <ul className="space-y-2">
-                {PROFILE.socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-sm transition-colors hover:bg-white/10"
-                    >
-                      <span className="text-white/85">
-                        {s.label === 'GitHub' ? (
-                          <IconGitHub className="h-5 w-5" />
-                        ) : (
+                {PROFILE.socials
+                  .filter((s) => s.label === 'X')
+                  .map((s) => (
+                    <li key={s.label}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-sm transition-colors hover:bg-white/10"
+                      >
+                        <span className="text-white/85">
                           <IconX className="h-[18px] w-[18px]" />
-                        )}
-                      </span>
-                      <span className="font-medium">{s.label}</span>
-                      <span className="text-white/60">{s.handle}</span>
-                    </a>
-                  </li>
-                ))}
+                        </span>
+                        <span className="font-medium">{s.label}</span>
+                        <span className="text-white/60">{s.handle}</span>
+                      </a>
+                    </li>
+                  ))}
               </ul>
             </div>
           </HudCard>
