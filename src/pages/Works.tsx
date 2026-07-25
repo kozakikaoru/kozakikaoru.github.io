@@ -27,8 +27,8 @@ export default function Works() {
   return (
     <PageShell title="個人開発" accent={ACCENT}>
       <div className="grid gap-6 sm:grid-cols-2">
-        {WORKS.map((w, i) => (
-          <WorkCard key={w.id} work={w} index={i} />
+        {WORKS.map((w) => (
+          <WorkCard key={w.id} work={w} />
         ))}
       </div>
     </PageShell>
@@ -36,13 +36,9 @@ export default function Works() {
 }
 
 /** プロダクト1件ぶんのカード。 */
-function WorkCard({ work, index }: { work: Work; index: number }) {
+function WorkCard({ work }: { work: Work }) {
   // OG 画像の取得に失敗したらグラデーションのフォールバックへ切り替える。
   const [imgFailed, setImgFailed] = useState(false);
-  // 総数が奇数だと2カラムの最下段は1枚になる。最後の2枚(カジノ2種)を必ず
-  // 同じ最下段に横並びにするため、後ろから2番目のカードを左カラム始点に固定する
-  // (直前の行の右端が1マス空くが、下2枚が確実にペアで最下段に来る=ユーザー指示)。
-  const pairAtBottom = index === WORKS.length - 2 ? 'sm:col-start-1' : '';
 
   return (
     <HudCard
@@ -50,7 +46,7 @@ function WorkCard({ work, index }: { work: Work; index: number }) {
       // ホバーはその場で1.1倍にふわっと拡大(ユーザー指示)。原点は既定の中心の
       // まま=端へ寄せない。1.1倍なら最小幅でもビューポートからはみ出さない。
       // 拡大中は hover:z-30 で隣のカードの上に出す。
-      className={`group flex flex-col transition-transform duration-300 hover:z-30 motion-safe:hover:scale-110 ${pairAtBottom}`}
+      className="group flex flex-col transition-transform duration-300 hover:z-30 motion-safe:hover:scale-110"
     >
       {/* サムネイル。素材は 2:1(GitHub OG / 自作 WebP)だが枠は 16:9 に縦伸ばし
           (ユーザー指示)。あふれる分は object-position(既定 left)で右側を切る。
@@ -99,10 +95,9 @@ function WorkCard({ work, index }: { work: Work; index: number }) {
 
       {/* 情報 */}
       <div className="flex flex-1 flex-col p-5 text-white">
-        <h2 className="text-base font-bold">{work.title}</h2>
-        <p className="mt-2 text-sm text-white/90">{work.summary}</p>
-        {/* 補足は句点ごとに改行(データ側で \n・ここで whitespace-pre-line) */}
-        <p className="mt-1.5 flex-1 whitespace-pre-line text-xs leading-relaxed text-white/75">
+        <h2 className="text-base font-bold leading-snug">{work.title}</h2>
+        {/* 説明(本人執筆)。句点ごとに改行(データ側で \n・ここで whitespace-pre-line) */}
+        <p className="mt-2.5 flex-1 whitespace-pre-line text-[13px] leading-relaxed text-white/80">
           {work.note}
         </p>
 
