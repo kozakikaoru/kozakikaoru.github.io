@@ -27,8 +27,8 @@ export default function Works() {
   return (
     <PageShell title="個人開発" accent={ACCENT}>
       <div className="grid gap-6 sm:grid-cols-2">
-        {WORKS.map((w) => (
-          <WorkCard key={w.id} work={w} />
+        {WORKS.map((w, i) => (
+          <WorkCard key={w.id} work={w} index={i} />
         ))}
       </div>
     </PageShell>
@@ -36,9 +36,13 @@ export default function Works() {
 }
 
 /** プロダクト1件ぶんのカード。 */
-function WorkCard({ work }: { work: Work }) {
+function WorkCard({ work, index }: { work: Work; index: number }) {
   // OG 画像の取得に失敗したらグラデーションのフォールバックへ切り替える。
   const [imgFailed, setImgFailed] = useState(false);
+  // 総数が奇数だと2カラムの最下段は1枚になる。最後の2枚(カジノ2種)を必ず
+  // 同じ最下段に横並びにするため、後ろから2番目のカードを左カラム始点に固定する
+  // (直前の行の右端が1マス空くが、下2枚が確実にペアで最下段に来る=ユーザー指示)。
+  const pairAtBottom = index === WORKS.length - 2 ? 'sm:col-start-1' : '';
 
   return (
     <HudCard
@@ -46,7 +50,7 @@ function WorkCard({ work }: { work: Work }) {
       // ホバーはその場で1.1倍にふわっと拡大(ユーザー指示)。原点は既定の中心の
       // まま=端へ寄せない。1.1倍なら最小幅でもビューポートからはみ出さない。
       // 拡大中は hover:z-30 で隣のカードの上に出す。
-      className="group flex flex-col transition-transform duration-300 hover:z-30 motion-safe:hover:scale-110"
+      className={`group flex flex-col transition-transform duration-300 hover:z-30 motion-safe:hover:scale-110 ${pairAtBottom}`}
     >
       {/* サムネイル。素材は 2:1(GitHub OG / 自作 WebP)だが枠は 16:9 に縦伸ばし
           (ユーザー指示)。あふれる分は object-position(既定 left)で右側を切る。
@@ -64,7 +68,7 @@ function WorkCard({ work }: { work: Work }) {
             aria-label={`${work.title}のデモ動画`}
             className="h-full w-full object-cover"
           />
-        ) : imgFailed ? (
+        ) : imgFailed || !work.imageUrl ? (
           <div
             className="h-full w-full"
             style={{
@@ -97,7 +101,8 @@ function WorkCard({ work }: { work: Work }) {
       <div className="flex flex-1 flex-col p-5 text-white">
         <h2 className="text-base font-bold">{work.title}</h2>
         <p className="mt-2 text-sm text-white/90">{work.summary}</p>
-        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-white/75">
+        {/* 補足は句点ごとに改行(データ側で \n・ここで whitespace-pre-line) */}
+        <p className="mt-1.5 flex-1 whitespace-pre-line text-xs leading-relaxed text-white/75">
           {work.note}
         </p>
 
@@ -113,41 +118,46 @@ function WorkCard({ work }: { work: Work }) {
           ))}
         </ul>
 
-        {/* リンク(公開ページは GitHub Pages 公開があるものだけ)。
-            読み上げ名は <a> の aria-label に置く(SVG 側は aria-hidden)。 */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {work.pagesUrl && (
-            <a
-              href={work.pagesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${work.title}を新しいタブで開く`}
-              title={`${work.title}を新しいタブで開く`}
-              className={ICON_LINK_CLASS}
-              style={{
-                border:
-                  '1px solid color-mix(in srgb, var(--page-accent) 55%, transparent)',
-                background: 'color-mix(in srgb, var(--page-accent) 14%, transparent)',
-                color: 'var(--page-accent-text)',
-              }}
-            >
-              <IconExternal />
-            </a>
-          )}
-          <a
-            href={work.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${work.title}のGitHubリポジトリを新しいタブで開く`}
-            title={`${work.title}のGitHubリポジトリを新しいタブで開く`}
-            className={`${ICON_LINK_CLASS} border border-white/20 bg-white/[0.06]`}
-            // 文字色は className では効かない(index.css の a{color:inherit} が
-            // レイヤー外にあり、@layer utilities の text-* に勝つため)。style で直接指定する。
-            style={{ color: 'rgba(255,255,255,0.85)' }}
-          >
-            <IconGitHub />
-          </a>
-        </div>
+        {/* リンク(公開ページ / リポジトリ)。どちらも無い作品(未公開・非公開リポ)は
+            行ごと省略する。読み上げ名は <a> の aria-label に置く(SVG 側は aria-hidden)。 */}
+        {(work.pagesUrl || work.repoUrl) && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {work.pagesUrl && (
+              <a
+                href={work.pagesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${work.title}を新しいタブで開く`}
+                title={`${work.title}を新しいタブで開く`}
+                className={ICON_LINK_CLASS}
+                style={{
+                  border:
+                    '1px solid color-mix(in srgb, var(--page-accent) 55%, transparent)',
+                  background:
+                    'color-mix(in srgb, var(--page-accent) 14%, transparent)',
+                  color: 'var(--page-accent-text)',
+                }}
+              >
+                <IconExternal />
+              </a>
+            )}
+            {work.repoUrl && (
+              <a
+                href={work.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${work.title}のGitHubリポジトリを新しいタブで開く`}
+                title={`${work.title}のGitHubリポジトリを新しいタブで開く`}
+                className={`${ICON_LINK_CLASS} border border-white/20 bg-white/[0.06]`}
+                // 文字色は className では効かない(index.css の a{color:inherit} が
+                // レイヤー外にあり、@layer utilities の text-* に勝つため)。style で直接指定する。
+                style={{ color: 'rgba(255,255,255,0.85)' }}
+              >
+                <IconGitHub />
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </HudCard>
   );

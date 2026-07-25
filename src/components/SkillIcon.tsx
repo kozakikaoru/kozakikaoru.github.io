@@ -10,6 +10,7 @@ import {
   siAstro,
   siCss,
   siDocker,
+  siExpo,
   siGit,
   siGithub,
   siGnubash,
@@ -26,6 +27,7 @@ import {
   siThreedotjs,
   siTypescript,
   siVite,
+  siVitest,
   siVuedotjs,
 } from 'simple-icons';
 
@@ -58,6 +60,9 @@ const ICONS: Record<string, IconDef> = {
   MDX: { path: siMdx.path, color: WHITE }, // 公式 #1B1F24 は黒で沈む
   'Next.js': { path: siNextdotjs.path, color: WHITE }, // 公式 #000000 は黒で沈む
   Shell: { path: siGnubash.path, color: `#${siGnubash.hex}` },
+  'React Native': { path: siReact.path, color: `#${siReact.hex}` }, // 専用ロゴは非収録のため React ロゴを流用
+  Expo: { path: siExpo.path, color: WHITE }, // 公式 #1C2024 は黒で沈む
+  Vitest: { path: siVitest.path, color: `#${siVitest.hex}` },
   // ---- simple-icons 非収録(汎用の形・ブランドロゴではない)----
   RSpec: {
     // テストを示すフラスコ
@@ -78,6 +83,11 @@ const ICONS: Record<string, IconDef> = {
     // メダル(資格の汎用アイコン)
     path: 'M12 2.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM8.6 14.9 7 21.5l5-2.7 5 2.7-1.6-6.6a7.5 7.5 0 0 1-6.8 0z',
     color: '#EAB308',
+  },
+  LLM: {
+    // AI を示すきらめき(ブランドではないので汎用アイコン)
+    path: 'M12 2l2.09 6.26a2 2 0 0 0 1.27 1.27L21.6 11.6a.42.42 0 0 1 0 .8l-6.24 2.08a2 2 0 0 0-1.27 1.27L12 22l-2.09-6.25a2 2 0 0 0-1.27-1.27L2.4 12.4a.42.42 0 0 1 0-.8l6.24-2.07a2 2 0 0 0 1.27-1.27z',
+    color: '#B57BFF',
   },
 };
 
