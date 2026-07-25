@@ -8,6 +8,7 @@ import anthosDemo from '../assets/works/anthos-demo.mp4';
 import careerAdvisorDemo from '../assets/works/career-advisor-demo.mp4';
 import casinoSimulatorDemo from '../assets/works/casino-simulator-demo.mp4';
 import claudeCodeTutorialDemo from '../assets/works/claude-code-tutorial-demo.webp';
+import companyAgents from '../assets/works/company-agents.webp';
 import cornerCutReversiDemo from '../assets/works/corner-cut-reversi-demo.webp';
 import engineerTutorialDemo from '../assets/works/engineer-tutorial-demo.webp';
 import pokerCasinoDemo from '../assets/works/poker-casino-demo.mp4';
@@ -105,7 +106,9 @@ export const WORKS: Work[] = [
     id: 'company',
     title: '開発サポート秘書ちゃん（ClaudeCodeプラグイン）',
     note: 'ClaudeCode上で複数のAIエージェントを役割分担させる、マルチエージェント・オーケストレーションのプラグイン。\n受付役の秘書がユーザーの要望を解釈し、企画・実装・監査・調査・顧問の5つの専門エージェントへタスクを自動で振り分けて開発をサポートします。\nもともと自分で使うために開発したもので、このページのほとんどの作品も、これを使って制作しています。',
-    imageUrl: ogImage('company'),
+    // 秘書ちゃんが5つの専門エージェントへ振り分ける様子の生成イラスト(16:9)。
+    // 元PNG(1672×941・1.9MB)を 1280×720・WebP に最適化(81KB)。
+    imageUrl: companyAgents,
     repoUrl: 'https://github.com/kozakikaoru/company',
     tags: ['Shell'],
   },
