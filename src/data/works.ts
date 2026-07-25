@@ -5,7 +5,9 @@
 // サムネイルは GitHub の OG 自動生成画像を仮置き(★スクリーンショットが
 // 用意でき次第 imageUrl を実画像へ差し替える)。
 // 実画像を用意したものはローカルアセットを import して imageUrl に渡す。
+import anthosDemo from '../assets/works/anthos-demo.mp4';
 import careerAdvisorDemo from '../assets/works/career-advisor-demo.mp4';
+import casinoSimulatorDemo from '../assets/works/casino-simulator-demo.mp4';
 import claudeCodeTutorialDemo from '../assets/works/claude-code-tutorial-demo.webp';
 import cornerCutReversiDemo from '../assets/works/corner-cut-reversi-demo.webp';
 import engineerTutorialDemo from '../assets/works/engineer-tutorial-demo.webp';
@@ -46,7 +48,10 @@ export const WORKS: Work[] = [
     title: 'anthos',
     summary: '書いた文章が一輪の花になる日記アプリ',
     note: 'ブラウザで動くWebアプリ。GitHub Pagesで公開中。',
+    // ユーザー撮影の画面録画(1920×1080/16:9)を 1280×720・無音・H.264 に
+    // 最適化(8.7MB→227KB)。imageUrl は video 非対応環境向けフォールバック。
     imageUrl: ogImage('anthos'),
+    videoUrl: anthosDemo,
     pagesUrl: 'https://kozakikaoru.github.io/anthos/',
     repoUrl: 'https://github.com/kozakikaoru/anthos',
     tags: ['JavaScript', 'HTML', 'CSS'],
@@ -69,7 +74,10 @@ export const WORKS: Work[] = [
     title: 'casino_simulator',
     summary: 'ホールデムカジノ マーチンゲールシミュレーター',
     note: 'TypeScript製のWebアプリ。GitHub Pagesで公開中。',
+    // ユーザー撮影の画面録画(1920×1080/16:9)を 1280×720・無音・H.264 に
+    // 最適化(8.5MB→724KB)。imageUrl は video 非対応環境向けフォールバック。
     imageUrl: ogImage('casino_simulator'),
+    videoUrl: casinoSimulatorDemo,
     pagesUrl: 'https://kozakikaoru.github.io/casino_simulator/',
     repoUrl: 'https://github.com/kozakikaoru/casino_simulator',
     tags: ['TypeScript', 'React', 'Vite', 'CSS'],
