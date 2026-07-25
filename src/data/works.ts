@@ -72,7 +72,7 @@ export const WORKS: Work[] = [
   {
     id: 'casino_simulator',
     title: 'casino_simulator',
-    summary: 'ホールデムカジノ マーチンゲールシミュレーター',
+    summary: 'マーチンゲールシミュレーター',
     note: 'TypeScript製のWebアプリ。GitHub Pagesで公開中。',
     // ユーザー撮影の画面録画(1920×1080/16:9)を 1280×720・無音・H.264 に
     // 最適化(8.5MB→724KB)。imageUrl は video 非対応環境向けフォールバック。
