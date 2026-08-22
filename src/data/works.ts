@@ -131,10 +131,13 @@ export const WORKS: Work[] = [
     note: '自作のポーカー式カジノや類似のゲーム向けの特殊マーチンゲールのシミュレーターです。\n所持チップや賭ける役などを設定すると、マーチン表を自動生成できます。\nシミュレーション実行すると、モンテカルロ法で大量に結果を算出し、勝率・破産率・期待値・資金分布・資金推移グラフが算出されます。',
     // ユーザー撮影の画面録画(1920×1080/16:9)を 1280×720・無音・H.264 に
     // 最適化(8.5MB→724KB)。imageUrl は video 非対応環境向けフォールバック。
-    imageUrl: ogImage('casino_simulator'),
+    // リポジトリは casino_simulator → martingale_simulator にリネーム済み。
+    // 公開 URL / リポジトリ URL は新名に合わせる(id と同梱アセット名は内部識別子
+    // なので据え置き)。旧 /casino_simulator/ はリネームで死にリンク化している。
+    imageUrl: ogImage('martingale_simulator'),
     videoUrl: casinoSimulatorDemo,
-    pagesUrl: 'https://kozakikaoru.github.io/casino_simulator/',
-    repoUrl: 'https://github.com/kozakikaoru/casino_simulator',
+    pagesUrl: 'https://kozakikaoru.github.io/martingale_simulator/',
+    repoUrl: 'https://github.com/kozakikaoru/martingale_simulator',
     tags: ['TypeScript', 'React', 'Vite', 'CSS'],
   },
   {
