@@ -55,6 +55,8 @@ export const WORKS: Work[] = [
     // 最適化(13MB→1.0MB)。imageUrl は video 非対応環境向けフォールバック。
     imageUrl: ogImage('career_advisor'),
     videoUrl: careerAdvisorDemo,
+    // 公開はデモ版(LLM の運用コストの都合で本番運用は未リリース)。
+    pagesUrl: 'https://kozakikaoru.github.io/career_advisor/',
     repoUrl: 'https://github.com/kozakikaoru/career_advisor',
     tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'LLM'],
   },
