@@ -50,12 +50,12 @@ export const WORKS: Work[] = [
   {
     id: 'career_advisor',
     title: '進路提案アプリ',
-    note: '個人的に母校の在校生から進路相談を受けることが多いので開発しました。\n学校が斡旋する進学先・就職先だけが全てと思い込んでいる生徒が多いので、その選択肢を拡張するためにパーソナライズされた3つの選択肢を提案するアプリケーションです。\n現在の状況・目標・性格や価値観をたずねる質問への回答をLLMが読み解き、必要な学習や具体的な段取りまで含めて提案します。\n運用コストの面でリリースはしていませんが、提携してくださる企業さんがありましたら、より精度を上げて公開したいという願望はあります。',
+    note: '個人的に母校の在校生から進路相談を受けることが多いので開発しました。\n学校が斡旋する進学先・就職先だけが全てと思い込んでいる生徒が多いので、その選択肢を拡張するためにパーソナライズされた3つの選択肢を提案するアプリケーションです。\n現在の状況・目標・性格や価値観をたずねる質問への回答をLLMが読み解き、必要な学習や具体的な段取りまで含めて提案します。',
     // ユーザー撮影の画面録画(1920×1080/16:9)を 1280×720・無音・H.264 に
     // 最適化(13MB→1.0MB)。imageUrl は video 非対応環境向けフォールバック。
     imageUrl: ogImage('career_advisor'),
     videoUrl: careerAdvisorDemo,
-    // 公開はデモ版(LLM の運用コストの都合で本番運用は未リリース)。
+    // GitHub Pages で公開中(デモ版)。
     pagesUrl: 'https://kozakikaoru.github.io/career_advisor/',
     repoUrl: 'https://github.com/kozakikaoru/career_advisor',
     tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'LLM'],
